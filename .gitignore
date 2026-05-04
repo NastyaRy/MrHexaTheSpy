@@ -1,0 +1,11 @@
+data/*.db
+__pycache__/
+*.pyc
+venv/
+.env
+.vscode/
+*.egg-info/
+dist/
+build/
+_deploy.py
+MrHexaTheSpy.zip

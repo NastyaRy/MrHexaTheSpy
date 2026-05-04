@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr. Hexa The Spy</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- ── Экран входа ───────────────────────────────────────── -->
+  <section id="screen-login" class="screen hidden">
+    <div class="login-lang-bar">
+      <select id="login-lang-select" class="lang-select"></select>
+    </div>
+    <div class="login-box">
+      <div class="logo-title">
+        <div class="logo-hex">⬡</div>
+        <h1>Mr. Hexa<br><small>The Spy</small></h1>
+      </div>
+      <form id="login-form" autocomplete="off">
+        <input id="inp-user" type="text" data-i18n-placeholder="login_agent_id" placeholder="Agent ID" required>
+        <input id="inp-pass" type="password" data-i18n-placeholder="login_access_code" placeholder="Access Code" required>
+        <button type="submit" data-i18n="login_submit">Войти</button>
+        <p id="login-error" class="error"></p>
+      </form>
+      <p class="login-register-link">
+        <span data-i18n="login_no_account">Нет аккаунта?</span>
+        <a href="#" id="link-to-register" data-i18n="login_register_link">Регистрация</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Экран регистрации ──────────────────────────────────── -->
+  <section id="screen-register" class="screen hidden">
+    <div class="login-lang-bar">
+      <select id="register-lang-select" class="lang-select"></select>
+    </div>
+    <div class="login-box">
+      <div class="logo-title">
+        <div class="logo-hex">⬡</div>
+        <h1 data-i18n="reg_title">Регистрация</h1>
+      </div>
+      <form id="register-form" autocomplete="off">
+        <input id="reg-username" type="text" data-i18n-placeholder="reg_username" placeholder="Логин" required minlength="3">
+        <input id="reg-email" type="email" data-i18n-placeholder="reg_email" placeholder="Email" required>
+        <input id="reg-display-name" type="text" data-i18n-placeholder="reg_display_name" placeholder="Позывной">
+        <input id="reg-password" type="password" data-i18n-placeholder="reg_password" placeholder="Пароль" required minlength="6">
+        <input id="reg-password2" type="password" data-i18n-placeholder="reg_password_confirm" placeholder="Повторите пароль" required>
+        <button type="submit" data-i18n="reg_submit">Зарегистрироваться</button>
+        <p id="reg-error" class="error"></p>
+      </form>
+      <p class="login-register-link">
+        <span data-i18n="reg_have_account">Уже есть аккаунт?</span>
+        <a href="#" id="link-to-login" data-i18n="reg_login_link">Войти</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Экран «Проверьте почту» ────────────────────────────── -->
+  <section id="screen-verify-sent" class="screen hidden">
+    <div class="login-box">
+      <div class="logo-title">
+        <div class="logo-hex">✉</div>
+        <h1 data-i18n="reg_success_title">Проверьте почту</h1>
+      </div>
+      <p class="verify-msg" data-i18n="reg_success_msg">Письмо с подтверждением отправлено. Перейдите по ссылке из письма.</p>
+      <p class="verify-email-addr" id="verify-email-addr"></p>
+      <p class="login-register-link">
+        <a href="#" id="link-verify-to-login" data-i18n="reg_login_link">Войти</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Экран меню ────────────────────────────────────────── -->
+  <section id="screen-menu" class="screen hidden">
+    <header class="top-bar">
+      <div class="top-brand">
+        <span class="top-brand-hex">⬡</span>
+        <span class="top-title" data-i18n="menu_title">Операции</span>
+      </div>
+      <span class="top-right">
+        <select id="menu-lang-select" class="lang-select"></select>
+        <span id="user-name" class="user-badge"></span>
+        <button id="btn-profile" class="btn-sm" data-i18n="profile_btn">Профиль</button>
+        <button id="btn-logout" class="btn-sm" data-i18n="menu_logout">Выход</button>
+      </span>
+    </header>
+    <div class="menu-subtitle" data-i18n="menu_subtitle">Выберите операцию для расшифровки, Агент.</div>
+    <div class="menu-filters">
+      <select id="filter-difficulty">
+        <option value="" data-i18n="filter_all">Все</option>
+        <option value="training" data-i18n="diff_training">Training</option>
+        <option value="beginner" data-i18n="diff_beginner">Beginner</option>
+        <option value="intermediate" data-i18n="diff_intermediate">Intermediate</option>
+        <option value="advanced" data-i18n="diff_advanced">Advanced</option>
+        <option value="expert" data-i18n="diff_expert">Expert</option>
+      </select>
+      <select id="filter-status">
+        <option value="" data-i18n="filter_all">Все</option>
+        <option value="completed" data-i18n="filter_completed">Пройдено</option>
+        <option value="not_completed" data-i18n="filter_not_completed">Не пройдено</option>
+      </select>
+      <input id="filter-search" type="text" data-i18n-placeholder="filter_search_placeholder" placeholder="Поиск…">
+    </div>
+    <div id="level-list" class="level-list"></div>
+    <div class="menu-paging">
+      <button id="btn-page-prev" class="btn-sm">←</button>
+      <span id="page-info">1 / 1</span>
+      <button id="btn-page-next" class="btn-sm">→</button>
+    </div>
+  </section>
+
+  <!-- ── Экран игры ────────────────────────────────────────── -->
+  <section id="screen-game" class="screen hidden">
+    <header class="top-bar">
+      <button id="btn-back" class="btn-sm" data-i18n="game_back">← Назад</button>
+      <span id="level-title" class="top-title"></span>
+      <span class="top-right">
+        <select id="game-lang-select" class="lang-select"></select>
+      </span>
+    </header>
+
+    <div class="game-layout">
+      <div id="game-area" class="game-area">
+        <canvas id="game-canvas"></canvas>
+      </div>
+      <aside class="game-sidebar">
+        <div class="sidebar-block">
+          <label data-i18n="game_target">Цель</label>
+          <canvas id="target-canvas" width="160" height="160"></canvas>
+        </div>
+        <div class="sidebar-block hud">
+          <div class="hud-row"><span data-i18n="game_moves">Ходы</span><span id="move-count">0</span></div>
+          <div class="hud-row"><span data-i18n="game_rotations">Вращения</span><span id="rotation-count">0</span></div>
+          <div class="hud-row"><span>Par</span><span id="par-count">0</span></div>
+          <div class="hud-row"><span data-i18n="game_matched">Совпало</span><span id="correct-count">0/0</span></div>
+        </div>
+        <div class="sidebar-block controls">
+          <button id="btn-rotate-ccw" class="btn-rot" data-i18n-title="game_ccw_title" title="Q — против часовой">↺ Q</button>
+          <button id="btn-rotate-cw"  class="btn-rot" data-i18n-title="game_cw_title" title="E — по часовой">↻ E</button>
+        </div>
+        <button id="btn-restart" class="btn-sm" data-i18n="game_restart">Рестарт</button>
+        <button id="btn-records" class="btn-sm btn-records" data-i18n="game_records">Рекорды</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── Экран рекордов ────────────────────────────────────── -->
+  <section id="screen-records" class="screen hidden">
+    <header class="top-bar">
+      <button id="btn-records-back" class="btn-sm" data-i18n="rec_back">← К уровню</button>
+      <span id="records-title" class="top-title"></span>
+      <span class="top-right"></span>
+    </header>
+
+    <div class="records-container">
+      <div class="records-tabs">
+        <button class="tab-btn active" data-tab="all" data-i18n="rec_tab_all">Все агенты</button>
+        <button class="tab-btn" data-tab="my" data-i18n="rec_tab_my">Мои записи</button>
+      </div>
+
+      <table class="records-table">
+        <thead>
+          <tr>
+            <th data-i18n="rec_col_num">#</th>
+            <th data-i18n="rec_col_agent">Агент</th>
+            <th data-i18n="rec_col_moves">Ходы</th>
+            <th data-i18n="rec_col_rotations">Вращ.</th>
+            <th data-i18n="rec_col_time">Время</th>
+            <th data-i18n="rec_col_date">Дата</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="records-tbody"></tbody>
+      </table>
+      <p id="records-empty" class="records-empty hidden" data-i18n="rec_empty">Записей пока нет.</p>
+
+      <!-- Replay-зона -->
+      <div id="replay-zone" class="replay-zone hidden">
+        <h3 class="replay-heading" data-i18n="replay_heading">Replay</h3>
+        <div class="replay-layout">
+          <canvas id="replay-canvas"></canvas>
+          <div class="replay-controls">
+            <div class="replay-step"><span data-i18n="replay_step">Ход</span> <span id="replay-step-num">0</span> / <span id="replay-step-total">0</span></div>
+            <label class="replay-speed-label">
+              <span data-i18n="replay_pause_label">Пауза</span>: <span id="replay-speed-val">500</span> <span data-i18n="replay_ms">мс</span>
+              <input type="range" id="replay-speed" min="100" max="2000" step="100" value="500">
+            </label>
+            <div class="replay-buttons">
+              <button id="btn-replay-play" class="btn-sm btn-primary" data-i18n="replay_play">▶ Play</button>
+              <button id="btn-replay-stop" class="btn-sm" data-i18n="replay_stop">■ Стоп</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Экран профиля ──────────────────────────────────────── -->
+  <section id="screen-profile" class="screen hidden">
+    <header class="top-bar">
+      <button id="btn-profile-back" class="btn-sm" data-i18n="profile_back">← Назад</button>
+      <span class="top-title" data-i18n="profile_title">Профиль агента</span>
+      <span class="top-right"></span>
+    </header>
+    <div class="profile-container">
+      <div class="profile-card">
+        <div class="profile-avatar">⬡</div>
+        <div class="profile-field">
+          <label data-i18n="profile_username">Логин</label>
+          <span id="profile-username" class="profile-value"></span>
+        </div>
+        <div class="profile-field">
+          <label data-i18n="profile_display_name">Позывной</label>
+          <span id="profile-display-name" class="profile-value"></span>
+        </div>
+        <div class="profile-field">
+          <label data-i18n="profile_default_lang">Язык по умолчанию</label>
+          <select id="profile-lang" class="profile-select"></select>
+        </div>
+        <button id="btn-profile-save" class="btn-sm btn-primary" data-i18n="profile_save">Сохранить</button>
+        <p id="profile-status" class="profile-status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Экран победы ──────────────────────────────────────── -->
+  <section id="screen-win" class="screen hidden">
+    <div class="win-box">
+      <div class="win-icon">✦</div>
+      <h2 data-i18n="win_title">Mission Complete</h2>
+      <p class="win-subtitle" data-i18n="win_subtitle">Intelligence decoded, Agent.</p>
+      <div class="win-stats">
+        <div><span data-i18n="win_moves">Ходы</span><span id="win-moves">0</span></div>
+        <div><span data-i18n="win_rotations">Вращения</span><span id="win-rotations">0</span></div>
+        <div><span>Par</span><span id="win-par">0</span></div>
+        <div><span data-i18n="win_time">Время</span><span id="win-time">0s</span></div>
+      </div>
+      <div class="win-buttons">
+        <button id="btn-win-retry" class="btn-sm" data-i18n="win_retry">Повторить</button>
+        <button id="btn-win-menu" class="btn-sm btn-primary" data-i18n="win_to_menu">К операциям</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/js/hex_geometry.js"></script>
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/renderer.js"></script>
+  <script src="/static/js/game.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
